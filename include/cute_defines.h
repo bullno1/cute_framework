@@ -20,6 +20,12 @@
 
 #if defined(_WIN32)
 #	define CF_WINDOWS 1
+#elif defined(__ANDROID__)
+// Check before Linux because Android's NDK also defines __linux__
+#	define CF_ANDROID 1
+#	if !defined(__SSE__)
+#		define CUTE_SOUND_SCALAR_MODE
+#	endif
 #elif defined(__linux__) || defined(__unix__) && !defined(SDL_PLATFORM_APPLE) && !defined(__EMSCRIPTEN__)
 #	define CF_LINUX 1
 #	if !defined(__SSE__)
@@ -41,8 +47,6 @@
 #	else
 #		error "Unknown Apple Architecture"
 #	endif
-#elif defined(__ANDROID__)
-#	define CF_ANDROID 1
 #elif defined(__EMSCRIPTEN__)
 #	define CF_EMSCRIPTEN 1
 #	include <emscripten.h>

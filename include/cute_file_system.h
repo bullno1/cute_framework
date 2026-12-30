@@ -533,11 +533,13 @@ CF_API const char* CF_CALL cf_fs_get_actual_path(const char* virtual_path);
  * @function cf_fs_init
  * @category file
  * @brief    Initializes the [Virtual File System](https://randygaul.github.io/cute_framework/topics/virtual_file_system).
- * @param    argv0       The first command-line argument passed into your `main` function.
+ * @param    argv0       The first command-line argument passed into your `main` function. Ignored on Android.
  * @remarks  This function is automatically called by `cf_make_app`; for most use cases you do not
  *           need to call this function. However, sometimes it's convenient to make tools that crawl
  *           over files without the need for a full application window. In this case simply call this
  *           function to enable all the `cf_fs_***` functions.
+ *           On Android, the file system is found through the activity instead of `argv0`.
+ *           The base directory is the APK and the user directory is the app's private directory.
  * @related  cf_fs_init cf_fs_destroy
  */
 CF_API CF_Result CF_CALL cf_fs_init(const char* argv0);

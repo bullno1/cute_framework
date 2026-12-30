@@ -15,6 +15,10 @@
 
 #include <physfs.h>
 
+#ifdef CF_ANDROID
+#	include <SDL3/SDL_system.h>
+#endif
+
 #ifdef CF_WINDOWS
 #	ifndef WIN32_LEAN_AND_MEAN
 #		define WIN32_LEAN_AND_MEAN
@@ -482,6 +486,14 @@ CF_Result cf_fs_write_string_range_to_file(const char* virtual_path, const char*
 
 CF_Result cf_fs_init(const char* argv0)
 {
+#ifdef CF_ANDROID
+	// PhysFS requires this struct instead of argv0 on Android.
+	PHYSFS_AndroidInit android_init;
+	android_init.jnienv = SDL_GetAndroidJNIEnv();
+	android_init.context = SDL_GetAndroidActivity();
+	argv0 = (const char*)&android_init;
+#endif
+
 	if (!PHYSFS_init(argv0 ? argv0 : "")) {
 		return cf_result_error(PHYSFS_getErrorByCode(PHYSFS_getLastErrorCode()));
 	} else {

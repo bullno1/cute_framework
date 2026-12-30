@@ -226,7 +226,7 @@ typedef enum CF_AppOptionFlagBits
  * @param    w             The width of the window in points (see `cf_app_get_pixel_scale`; a point is a pixel unless the OS clusters pixels).
  * @param    h             The height of the window in points.
  * @param    options       0 by default; a bitmask of `app_options` flags.
- * @param    argv0         The first argument passed to your main function in the `argv` parameter.
+ * @param    argv0         The first argument passed to your main function in the `argv` parameter. Ignored on Android, see `cf_fs_init`.
  * @return   Returns any errors on failure as a `CF_Result`.
  * @example > Creating a basic 640x480 window for your game.
  *     #include <cute.h>

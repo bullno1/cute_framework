@@ -269,9 +269,11 @@ void cc_test_null_site(void);
 #	define CC_STACK_BYTES (64 * 1024)
 #endif
 
-#if defined(__EMSCRIPTEN__)
+#if defined(__EMSCRIPTEN__) || defined(__ANDROID__)
 // The web: no signals to catch, no process to spawn, no file to leave. Every call is a no-op and
 // cc_init says so by returning false; the browser's console is the crash report there.
+// Android: the system catches the crash itself and writes a tombstone with the backtrace to
+// logcat, and bionic has no backtrace() before API 33. Every call is a no-op there too.
 #include <stdarg.h>
 #include <string.h>
 cc_config cc_defaults(void) { cc_config c; memset(&c, 0, sizeof(c)); c.minidump = true; c.install_id = true; return c; }
